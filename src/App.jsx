@@ -1,15 +1,20 @@
-import Sentencja from './Sentencja.jsx';
-import ListaSentencji from './ListaSentencji.jsx';
-import { sentencje } from './sentencje.js';
+import { useEffect, useState } from 'react';
 import Formularz from './Formularz.jsx';
-import { useState } from 'react';
+import ListaSentencji from './ListaSentencji.jsx';
 function App() {
-    const [lista, setLista] = useState(sentencje);
+ const [lista, setLista] = useState([]);
+ useEffect(() => {
+ async function wczytaj() {
+ const odpowiedz = await fetch('/sentencje.json');
+ const dane = await odpowiedz.json();
+ setLista(dane);
+ }
+ wczytaj();
+ }, []);
  function dodaj(tekst) {
  const nowa = { id: Date.now(), tekst: tekst };
  setLista([nowa, ...lista]);
  }
-
  return (
  <main>
  <h1>Sentencje</h1>
